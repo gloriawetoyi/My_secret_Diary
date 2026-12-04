@@ -1,0 +1,2960 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <title>My Secret Diary ♡</title>
+
+    <style>
+             /* =====================================================
+        MY SECRET DIARY ♡ · StyleSheet.css · Version 2027
+        Decoration styles (bows, hearts, sparkles) live in the
+        <style> block in Diary.html.
+        ===================================================== */
+
+             :root {
+                 --background: #100d12;
+                 --background-light: #17121a;
+                 --card: #211a24;
+                 --pink: #efb6ca;
+                 --pink-light: #f8dce6;
+                 --butter: #f2dfa0;
+                 --text: #f7edf2;
+                 --muted: #b9aab4;
+                 --border: rgba(239, 182, 202, 0.18);
+                 --danger: #e99aa8;
+                 --shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+                 color-scheme: dark;
+             }
+
+             *,
+             *::before,
+             *::after {
+                 box-sizing: border-box;
+                 margin: 0;
+                 padding: 0;
+             }
+
+             ::selection {
+                 background: rgba(239, 182, 202, 0.35);
+             }
+
+             html {
+                 scroll-behavior: smooth;
+             }
+
+             body {
+                 min-height: 100vh;
+                 background: var(--background);
+                 color: var(--text);
+                 font-family: Garamond, "EB Garamond", Georgia, serif;
+                 font-size: 15px;
+                 line-height: 1.6;
+                 overflow-x: hidden;
+             }
+
+             button,
+             input,
+             textarea,
+             select {
+                 font: inherit;
+             }
+
+             button {
+                 cursor: pointer;
+             }
+
+             /* ==========================================
+        BACKGROUND SHAPES
+        ========================================== */
+
+             .background-animation {
+                 position: fixed;
+                 inset: 0;
+                 z-index: 0;
+                 overflow: hidden;
+                 pointer-events: none;
+             }
+
+             .floating-shape {
+                 position: absolute;
+                 width: 190px;
+                 height: 190px;
+                 border-radius: 50%;
+                 filter: blur(85px);
+                 opacity: 0.14;
+                 pointer-events: none;
+                 animation: floatAround 18s ease-in-out infinite alternate;
+             }
+
+             .shape-one {
+                 background: #e9a9c2;
+                 top: 8%;
+                 left: 12%;
+             }
+
+             .shape-two {
+                 background: #e8d38c;
+                 top: 50%;
+                 right: 8%;
+                 animation-delay: -5s;
+             }
+
+             .shape-three {
+                 background: #b68ac5;
+                 bottom: 5%;
+                 left: 40%;
+                 animation-delay: -9s;
+             }
+
+             .shape-four {
+                 background: #d88fae;
+                 top: 25%;
+                 right: 40%;
+                 animation-delay: -12s;
+             }
+
+             @keyframes floatAround {
+                 from {
+                     transform: translate(0, 0) scale(1);
+                 }
+
+                 to {
+                     transform: translate(50px, -45px) scale(1.25);
+                 }
+             }
+
+             /* ==========================================
+        LAYOUT
+        ========================================== */
+
+             .app-container {
+                 position: relative;
+                 z-index: 1;
+                 display: flex;
+                 width: 100%;
+                 min-height: 100vh;
+                 align-items: flex-start;
+             }
+
+             .main-content {
+                 flex: 1;
+                 min-width: 0;
+                 padding: 36px clamp(20px, 4vw, 55px);
+                 position: relative;
+                 z-index: 2;
+             }
+
+             .page-section {
+                 display: none;
+                 width: 100%;
+                 max-width: 1100px;
+                 margin: 0 auto;
+             }
+
+                 .page-section.active {
+                     display: block;
+                     animation: sectionAppear 0.35s ease;
+                 }
+
+             @keyframes sectionAppear {
+                 from {
+                     opacity: 0;
+                     transform: translateY(7px);
+                 }
+
+                 to {
+                     opacity: 1;
+                     transform: translateY(0);
+                 }
+             }
+
+             /* ==========================================
+        SIDEBAR
+        ========================================== */
+
+             .sidebar {
+                 width: 250px;
+                 min-width: 250px;
+                 height: 100vh;
+                 position: sticky;
+                 top: 0;
+                 z-index: 5;
+                 display: flex;
+                 flex-direction: column;
+                 padding: 25px 17px 18px;
+                 background: rgba(19, 15, 21, 0.97);
+                 border-right: 1px solid var(--border);
+                 overflow-y: auto;
+             }
+
+             .logo {
+                 padding: 3px 8px 24px;
+                 border-bottom: 1px solid var(--border);
+             }
+
+                 .logo h2 {
+                     color: var(--pink-light);
+                     font-size: 23px;
+                     font-weight: 500;
+                     line-height: 1.2;
+                 }
+
+                     .logo h2 span {
+                         color: var(--butter);
+                     }
+
+                 .logo p {
+                     color: var(--muted);
+                     font-size: 12px;
+                     margin-top: 5px;
+                 }
+
+             .sidebar-profile {
+                 display: flex;
+                 align-items: center;
+                 gap: 11px;
+                 padding: 19px 8px;
+                 border-bottom: 1px solid var(--border);
+             }
+
+             .profile-avatar {
+                 width: 39px;
+                 height: 39px;
+                 flex-shrink: 0;
+                 display: grid;
+                 place-items: center;
+                 border-radius: 50%;
+                 background: rgba(239, 182, 202, 0.15);
+                 border: 1px solid var(--pink);
+                 color: var(--pink);
+                 font-size: 20px;
+             }
+
+             .sidebar-profile h3 {
+                 color: var(--text);
+                 font-size: 15px;
+                 font-weight: 500;
+             }
+
+             .sidebar-profile p {
+                 color: var(--muted);
+                 font-size: 11px;
+             }
+
+             .navigation {
+                 display: flex;
+                 flex-direction: column;
+                 gap: 4px;
+                 padding-top: 17px;
+             }
+
+             .nav-heading {
+                 color: var(--butter);
+                 font-size: 10px;
+                 font-weight: 600;
+                 letter-spacing: 1.7px;
+                 margin: 14px 8px 5px;
+             }
+
+             .navigation button {
+                 width: 100%;
+                 min-height: 36px;
+                 padding: 8px 10px;
+                 border: 1px solid transparent;
+                 border-radius: 8px;
+                 background: transparent;
+                 color: var(--muted);
+                 font-size: 13px;
+                 text-align: left;
+                 transition: 0.2s ease;
+             }
+
+                 .navigation button:hover {
+                     background: rgba(239, 182, 202, 0.09);
+                     color: var(--pink-light);
+                 }
+
+                 .navigation button.active {
+                     background: rgba(239, 182, 202, 0.13);
+                     border-color: rgba(239, 182, 202, 0.2);
+                     color: var(--pink-light);
+                 }
+
+             .sidebar-footer {
+                 margin-top: auto;
+                 padding: 20px 8px 0;
+                 color: var(--muted);
+                 font-size: 11px;
+                 line-height: 1.8;
+                 text-align: center;
+             }
+
+             /* ==========================================
+        HEADINGS AND TEXT
+        ========================================== */
+
+             .welcome-header,
+             .section-header {
+                 margin-bottom: 27px;
+             }
+
+             .eyebrow {
+                 color: var(--butter);
+                 font-size: 10px;
+                 font-weight: 600;
+                 letter-spacing: 2.2px;
+                 margin-bottom: 8px;
+             }
+
+             h1 {
+                 color: var(--pink-light);
+                 font-size: clamp(27px, 3vw, 36px);
+                 font-weight: 500;
+                 line-height: 1.2;
+                 margin-bottom: 8px;
+             }
+
+             h2 {
+                 color: var(--pink-light);
+                 font-size: 19px;
+                 font-weight: 500;
+             }
+
+             h3 {
+                 font-weight: 500;
+             }
+
+             p {
+                 color: var(--muted);
+             }
+
+             .welcome-header > p:last-child,
+             .section-header > p:last-child {
+                 font-size: 14px;
+             }
+
+             .dashboard-date {
+                 margin: -10px 0 22px;
+                 color: var(--butter);
+                 font-size: 13px;
+             }
+
+             .highlight-text {
+                 margin-top: 12px;
+                 color: var(--butter);
+                 font-style: italic;
+             }
+
+             /* ==========================================
+        CARDS AND DASHBOARD STATS
+        ========================================== */
+
+             .content-card {
+                 width: 100%;
+                 min-width: 0;
+                 margin-bottom: 19px;
+                 padding: 23px;
+                 background: rgba(33, 26, 36, 0.94);
+                 border: 1px solid var(--border);
+                 border-radius: 13px;
+                 box-shadow: var(--shadow);
+             }
+
+                 .content-card h2 {
+                     margin-bottom: 15px;
+                 }
+
+             .stats-grid {
+                 display: grid;
+                 grid-template-columns: repeat(3, minmax(0, 1fr));
+                 gap: 14px;
+                 margin-bottom: 20px;
+             }
+
+             .stat-card {
+                 min-width: 0;
+                 padding: 19px;
+                 background: var(--card);
+                 border: 1px solid var(--border);
+                 border-radius: 12px;
+                 transition: transform 0.2s ease, border-color 0.2s ease;
+             }
+
+                 .stat-card:hover {
+                     transform: translateY(-3px);
+                     border-color: rgba(239, 182, 202, 0.45);
+                 }
+
+                 .stat-card p {
+                     font-size: 12px;
+                 }
+
+                 .stat-card h2 {
+                     margin: 5px 0;
+                     color: var(--pink-light);
+                     font-size: 26px;
+                     font-weight: 500;
+                     overflow-wrap: anywhere;
+                 }
+
+                 .stat-card span {
+                     color: var(--butter);
+                     font-size: 11px;
+                 }
+
+             .progress-track {
+                 width: 100%;
+                 height: 9px;
+                 margin: 17px 0 10px;
+                 background: #392c3a;
+                 border-radius: 20px;
+                 overflow: hidden;
+             }
+
+             .progress-bar {
+                 width: 0;
+                 height: 100%;
+                 background: linear-gradient(90deg, var(--pink), var(--butter));
+                 border-radius: inherit;
+                 transition: width 0.4s ease;
+             }
+
+             .progress-details {
+                 display: flex;
+                 flex-wrap: wrap;
+                 gap: 13px 24px;
+                 margin-top: 15px;
+                 color: var(--muted);
+                 font-size: 12px;
+             }
+
+             /* ==========================================
+        FORMS
+        ========================================== */
+
+             label {
+                 display: block;
+                 margin: 15px 0 6px;
+                 color: var(--pink-light);
+                 font-size: 13px;
+             }
+
+             input,
+             textarea,
+             select {
+                 width: 100%;
+                 min-width: 0;
+                 margin-bottom: 8px;
+                 padding: 11px 13px;
+                 background: var(--background-light);
+                 color: var(--text);
+                 border: 1px solid rgba(239, 182, 202, 0.2);
+                 border-radius: 8px;
+                 font-size: 13px;
+                 line-height: 1.5;
+                 outline: none;
+                 transition: border-color 0.2s, box-shadow 0.2s;
+             }
+
+                 input:focus,
+                 textarea:focus,
+                 select:focus {
+                     border-color: var(--pink);
+                     box-shadow: 0 0 0 3px rgba(239, 182, 202, 0.08);
+                 }
+
+                 input::placeholder,
+                 textarea::placeholder {
+                     color: #887985;
+                 }
+
+             textarea {
+                 min-height: 90px;
+                 resize: vertical;
+             }
+
+             select option {
+                 background: var(--card);
+                 color: var(--text);
+             }
+
+             input[type="date"] {
+                 color-scheme: dark;
+             }
+
+             input[type="file"] {
+                 padding: 9px;
+             }
+
+             input[type="checkbox"] {
+                 flex-shrink: 0;
+                 width: 16px;
+                 height: 16px;
+                 margin: 0;
+                 padding: 0;
+                 accent-color: var(--pink);
+                 cursor: pointer;
+             }
+
+             /* ==========================================
+        BUTTONS
+        ========================================== */
+
+             .primary-btn,
+             .secondary-btn,
+             .delete-btn {
+                 display: inline-flex;
+                 align-items: center;
+                 justify-content: center;
+                 gap: 7px;
+                 min-height: 38px;
+                 margin-top: 17px;
+                 padding: 9px 17px;
+                 border-radius: 8px;
+                 font-size: 13px;
+                 font-weight: 500;
+                 transition: 0.2s ease;
+             }
+
+             .primary-btn {
+                 color: #24151d;
+                 background: var(--pink);
+                 border: 1px solid var(--pink);
+             }
+
+                 .primary-btn:hover {
+                     background: var(--pink-light);
+                     transform: translateY(-1px);
+                 }
+
+             .secondary-btn {
+                 color: var(--pink-light);
+                 background: transparent;
+                 border: 1px solid var(--pink);
+             }
+
+                 .secondary-btn:hover {
+                     background: rgba(239, 182, 202, 0.12);
+                 }
+
+             .delete-btn {
+                 min-height: 29px;
+                 margin-top: 12px;
+                 padding: 5px 12px;
+                 color: var(--danger);
+                 background: transparent;
+                 border: 1px solid rgba(233, 154, 168, 0.35);
+                 font-size: 11px;
+             }
+
+                 .delete-btn:hover {
+                     background: rgba(233, 154, 168, 0.12);
+                 }
+
+             button:focus-visible {
+                 outline: 2px solid var(--butter);
+                 outline-offset: 3px;
+             }
+
+             /* ==========================================
+        ENTRY CARDS
+        ========================================== */
+
+             .entry-card {
+                 margin-top: 12px;
+                 padding: 17px;
+                 background: rgba(23, 18, 26, 0.8);
+                 border: 1px solid var(--border);
+                 border-radius: 10px;
+                 overflow-wrap: anywhere;
+             }
+
+                 .entry-card h3 {
+                     color: var(--pink-light);
+                     font-size: 16px;
+                     font-weight: 500;
+                 }
+
+                 .entry-card small {
+                     display: block;
+                     margin-top: 2px;
+                     color: var(--butter);
+                     font-size: 11px;
+                 }
+
+                 .entry-card p {
+                     margin-top: 8px;
+                     color: var(--muted);
+                     font-size: 13px;
+                     white-space: pre-line;
+                 }
+
+                 .entry-card img {
+                     display: block;
+                     width: 100%;
+                     max-height: 220px;
+                     margin-top: 10px;
+                     border-radius: 10px;
+                     object-fit: cover;
+                 }
+
+             .goal-check {
+                 display: flex;
+                 align-items: center;
+                 gap: 8px;
+                 margin: 12px 0 0;
+                 color: var(--butter);
+                 font-size: 13px;
+             }
+
+             .empty-message {
+                 padding: 15px 0;
+                 color: var(--muted);
+                 font-size: 13px;
+                 font-style: italic;
+             }
+
+             /* ==========================================
+        MOOD TRACKER
+        ========================================== */
+
+             .mood-options {
+                 display: grid;
+                 grid-template-columns: repeat(4, minmax(0, 1fr));
+                 gap: 10px;
+                 margin: 20px 0;
+             }
+
+             .mood-option {
+                 min-height: 85px;
+                 display: flex;
+                 flex-direction: column;
+                 align-items: center;
+                 justify-content: center;
+                 gap: 5px;
+                 background: var(--background-light);
+                 color: var(--text);
+                 border: 1px solid var(--border);
+                 border-radius: 10px;
+                 font-size: 25px;
+                 transition: 0.2s ease;
+             }
+
+                 .mood-option span {
+                     color: var(--muted);
+                     font-size: 12px;
+                 }
+
+                 .mood-option:hover,
+                 .mood-option.selected {
+                     background: rgba(239, 182, 202, 0.12);
+                     border-color: var(--pink);
+                     transform: translateY(-2px);
+                 }
+
+                     .mood-option.selected span {
+                         color: var(--pink-light);
+                     }
+
+             /* ==========================================
+        HABITS
+        ========================================== */
+
+             .habit-list {
+                 display: grid;
+                 grid-template-columns: repeat(2, minmax(0, 1fr));
+                 gap: 11px;
+                 margin: 20px 0;
+             }
+
+                 .habit-list label {
+                     display: flex;
+                     align-items: center;
+                     gap: 10px;
+                     margin: 0;
+                     padding: 12px;
+                     background: var(--background-light);
+                     border: 1px solid var(--border);
+                     border-radius: 8px;
+                     color: var(--muted);
+                     font-size: 13px;
+                 }
+
+             /* ==========================================
+        PHOTOS AND VISION BOARD
+        ========================================== */
+
+             .photo-gallery {
+                 display: grid;
+                 grid-template-columns: repeat(3, minmax(0, 1fr));
+                 gap: 15px;
+                 margin-top: 15px;
+             }
+
+                 .photo-gallery .entry-card {
+                     margin-top: 0;
+                 }
+
+             /* ==========================================
+        MEMORY CALENDAR
+        ========================================== */
+
+             .calendar-header {
+                 display: flex;
+                 align-items: center;
+                 justify-content: space-between;
+                 gap: 10px;
+                 margin-bottom: 18px;
+             }
+
+                 .calendar-header h2 {
+                     margin: 0;
+                     font-size: 18px;
+                     text-align: center;
+                 }
+
+                 .calendar-header .secondary-btn {
+                     margin-top: 0;
+                 }
+
+             .calendar-grid {
+                 display: grid;
+                 grid-template-columns: repeat(7, minmax(0, 1fr));
+                 gap: 7px;
+             }
+
+             .calendar-weekday {
+                 padding: 8px 0;
+                 color: var(--butter);
+                 font-size: 12px;
+                 text-align: center;
+             }
+
+             .calendar-day {
+                 min-width: 0;
+                 min-height: 47px;
+                 display: flex;
+                 flex-direction: column;
+                 align-items: center;
+                 justify-content: center;
+                 gap: 2px;
+                 background: var(--background-light);
+                 color: var(--text);
+                 border: 1px solid transparent;
+                 border-radius: 8px;
+                 font-size: 13px;
+                 transition: 0.2s ease;
+             }
+
+                 .calendar-day:hover {
+                     border-color: var(--pink);
+                 }
+
+                 .calendar-day.has-memory {
+                     background: rgba(239, 182, 202, 0.09);
+                 }
+
+                 .calendar-day.is-today {
+                     color: var(--butter);
+                     border-color: rgba(242, 223, 160, 0.5);
+                 }
+
+                 .calendar-day.selected {
+                     background: rgba(239, 182, 202, 0.18);
+                     border-color: var(--pink);
+                     color: var(--pink-light);
+                 }
+
+                 .calendar-day.empty {
+                     visibility: hidden;
+                     pointer-events: none;
+                 }
+
+             .calendar-dot {
+                 width: 5px;
+                 height: 5px;
+                 border-radius: 50%;
+                 background: var(--pink);
+             }
+
+             /* ==========================================
+        MOOD ANALYTICS
+        ========================================== */
+
+             .weekly-chart {
+                 display: flex;
+                 justify-content: space-around;
+                 align-items: flex-end;
+                 gap: 10px;
+                 min-height: 170px;
+                 padding: 15px 5px;
+             }
+
+             .chart-column {
+                 flex: 1;
+                 display: flex;
+                 flex-direction: column;
+                 align-items: center;
+                 justify-content: flex-end;
+                 gap: 7px;
+             }
+
+             .chart-count {
+                 color: var(--butter);
+                 font-size: 11px;
+             }
+
+             .chart-bar-area {
+                 width: 100%;
+                 height: 95px;
+                 display: flex;
+                 align-items: flex-end;
+                 justify-content: center;
+             }
+
+             .chart-bar {
+                 width: min(32px, 65%);
+                 min-height: 3px;
+                 border-radius: 6px 6px 2px 2px;
+                 background: linear-gradient(180deg, var(--pink), #9f718d);
+             }
+
+             .chart-label {
+                 color: var(--muted);
+                 font-size: 11px;
+             }
+
+             .analytics-row {
+                 display: flex;
+                 justify-content: space-between;
+                 padding: 10px 0;
+                 border-bottom: 1px solid var(--border);
+                 color: var(--muted);
+                 font-size: 13px;
+             }
+
+                 .analytics-row strong {
+                     color: var(--butter);
+                 }
+
+             /* ==========================================
+        PRIVATE VAULT
+        ========================================== */
+
+             .vault-heading {
+                 display: flex;
+                 align-items: center;
+                 justify-content: space-between;
+                 flex-wrap: wrap;
+                 gap: 10px;
+             }
+
+                 .vault-heading h2 {
+                     margin: 0;
+                 }
+
+                 .vault-heading .secondary-btn {
+                     margin-top: 0;
+                 }
+
+             .vault-backup-actions {
+                 margin: 15px 0;
+                 padding: 14px;
+                 background: rgba(239, 182, 202, 0.06);
+                 border: 1px solid var(--border);
+                 border-radius: 9px;
+             }
+
+                 .vault-backup-actions .secondary-btn {
+                     margin-top: 0;
+                 }
+
+             #vaultUnlockMessage {
+                 min-height: 1.2em;
+                 margin-top: 8px;
+                 color: var(--danger);
+                 font-size: 13px;
+             }
+
+             /* ==========================================
+        FOOTER
+        ========================================== */
+
+             .main-footer {
+                 max-width: 1100px;
+                 margin: 45px auto 5px;
+                 padding: 22px 10px 5px;
+                 border-top: 1px solid var(--border);
+                 color: var(--muted);
+                 font-size: 11px;
+                 line-height: 1.9;
+                 text-align: center;
+             }
+
+                 .main-footer p:first-child {
+                     color: var(--pink-light);
+                     font-size: 15px;
+                 }
+
+             /* ==========================================
+        RESPONSIVE: TABLET
+        ========================================== */
+
+             @media (max-width: 1000px) {
+                 .sidebar {
+                     width: 220px;
+                     min-width: 220px;
+                 }
+
+                 .main-content {
+                     padding: 28px 22px;
+                 }
+
+                 .stats-grid {
+                     grid-template-columns: repeat(2, minmax(0, 1fr));
+                 }
+
+                 .photo-gallery {
+                     grid-template-columns: repeat(2, minmax(0, 1fr));
+                 }
+             }
+
+             /* ==========================================
+        RESPONSIVE: MOBILE
+        ========================================== */
+
+             @media (max-width: 700px) {
+                 .app-container {
+                     display: block;
+                 }
+
+                 .sidebar {
+                     width: 100%;
+                     min-width: 0;
+                     height: auto;
+                     position: relative;
+                     padding: 16px;
+                     border-right: 0;
+                     border-bottom: 1px solid var(--border);
+                     overflow: visible;
+                 }
+
+                 .sidebar-profile,
+                 .sidebar-footer {
+                     display: none;
+                 }
+
+                 .logo {
+                     padding-bottom: 13px;
+                 }
+
+                 .navigation {
+                     display: grid;
+                     grid-template-columns: repeat(2, minmax(0, 1fr));
+                     gap: 5px;
+                     padding-top: 10px;
+                 }
+
+                 .nav-heading {
+                     grid-column: 1 / -1;
+                     margin-top: 10px;
+                 }
+
+                 .navigation button {
+                     min-height: 35px;
+                     font-size: 12px;
+                 }
+
+                 .main-content {
+                     width: 100%;
+                     padding: 24px 15px;
+                 }
+
+                 .stat-card {
+                     padding: 14px;
+                 }
+
+                     .stat-card h2 {
+                         font-size: 22px;
+                     }
+
+                 .content-card {
+                     padding: 17px;
+                 }
+
+                 .mood-options {
+                     grid-template-columns: repeat(2, minmax(0, 1fr));
+                 }
+
+                 .habit-list {
+                     grid-template-columns: 1fr;
+                 }
+
+                 .photo-gallery {
+                     grid-template-columns: repeat(2, minmax(0, 1fr));
+                 }
+
+                 .calendar-header {
+                     flex-wrap: wrap;
+                 }
+
+                     .calendar-header h2 {
+                         order: -1;
+                         width: 100%;
+                     }
+
+                 .calendar-day {
+                     min-height: 39px;
+                     font-size: 11px;
+                 }
+
+                 .progress-details {
+                     flex-direction: column;
+                     gap: 5px;
+                 }
+             }
+
+             @media (max-width: 390px) {
+                 .photo-gallery {
+                     grid-template-columns: 1fr;
+                 }
+
+                 .welcome-header h1,
+                 .section-header h1 {
+                     font-size: 26px;
+                 }
+             }
+
+             /* ==========================================
+        MOTION
+        ========================================== */
+
+             @media (prefers-reduced-motion: reduce) {
+                 *,
+                 *::before,
+                 *::after {
+                     animation-duration: 0.01ms !important;
+                     animation-iteration-count: 1 !important;
+                     transition-duration: 0.01ms !important;
+                 }
+             }
+
+             /* ==========================================
+        EDIT BUTTON ON DIARY ENTRIES
+        ========================================== */
+
+             .entry-card .edit-btn {
+                 min-height: 29px;
+                 margin-top: 12px;
+                 margin-right: 8px;
+                 padding: 5px 12px;
+                 font-size: 11px;
+             }
+
+             .delete-btn.confirming {
+                 color: var(--pink-light);
+                 background: rgba(233, 154, 168, 0.2);
+                 border-color: var(--danger);
+             }
+    </style>
+
+    <style>
+        /* Decoration rules only. Everything else lives in StyleSheet.css. */
+
+        .floating-decorations {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .float-item {
+            position: absolute;
+            display: block;
+            opacity: 0.38;
+            pointer-events: none;
+            user-select: none;
+            animation: diaryFloat 17s ease-in-out infinite;
+        }
+
+        .bow,
+        .butterfly {
+            font-size: 25px;
+        }
+
+        .champagne {
+            font-size: 22px;
+        }
+
+        .heart {
+            color: var(--pink);
+            font-size: 25px;
+        }
+
+        .sparkle {
+            color: var(--butter);
+            font-size: 25px;
+        }
+
+        .star {
+            color: var(--pink);
+            font-size: 27px;
+        }
+
+        .bow-one {
+            top: 12%;
+            left: 5%;
+        }
+
+        .bow-two {
+            top: 72%;
+            left: 12%;
+            animation-delay: 3s;
+        }
+
+        .bow-three {
+            top: 30%;
+            right: 8%;
+            animation-delay: 5s;
+        }
+
+        .bow-four {
+            bottom: 8%;
+            right: 24%;
+            animation-delay: 2s;
+        }
+
+        .bow-five {
+            top: 52%;
+            left: 48%;
+            animation-delay: 7s;
+        }
+
+        .champagne-one {
+            top: 18%;
+            right: 20%;
+            animation-delay: 2s;
+        }
+
+        .champagne-two {
+            bottom: 15%;
+            left: 27%;
+            animation-delay: 6s;
+        }
+
+        .champagne-three {
+            top: 78%;
+            right: 7%;
+            animation-delay: 4s;
+        }
+
+        .champagne-four {
+            top: 43%;
+            left: 3%;
+            animation-delay: 8s;
+        }
+
+        .butterfly-one {
+            top: 35%;
+            left: 18%;
+            animation-delay: 1s;
+        }
+
+        .butterfly-two {
+            bottom: 25%;
+            right: 14%;
+            animation-delay: 5s;
+        }
+
+        .heart-one {
+            top: 22%;
+            left: 35%;
+            animation-delay: 3s;
+        }
+
+        .heart-two {
+            bottom: 17%;
+            right: 38%;
+            animation-delay: 6s;
+        }
+
+        .heart-three {
+            top: 82%;
+            left: 6%;
+            animation-delay: 2s;
+        }
+
+        .sparkle-one {
+            top: 8%;
+            right: 42%;
+            animation-delay: 1s;
+        }
+
+        .sparkle-two {
+            top: 60%;
+            right: 5%;
+            animation-delay: 4s;
+        }
+
+        .sparkle-three {
+            bottom: 10%;
+            left: 42%;
+            animation-delay: 7s;
+        }
+
+        .sparkle-four {
+            top: 48%;
+            right: 30%;
+            animation-delay: 2s;
+        }
+
+        .sparkle-five {
+            top: 12%;
+            left: 25%;
+            animation-delay: 5s;
+        }
+
+        .star-one {
+            top: 65%;
+            left: 32%;
+            animation-delay: 3s;
+        }
+
+        .star-two {
+            top: 28%;
+            right: 35%;
+            animation-delay: 6s;
+        }
+
+        @keyframes diaryFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+
+            50% {
+                transform: translateY(-22px) rotate(8deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .float-item {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-animation" aria-hidden="true">
+        <div class="floating-shape shape-one"></div>
+        <div class="floating-shape shape-two"></div>
+        <div class="floating-shape shape-three"></div>
+        <div class="floating-shape shape-four"></div>
+    </div>
+
+    <div class="floating-decorations" aria-hidden="true">
+        <span class="float-item bow bow-one">🎀</span>
+        <span class="float-item bow bow-two">🎀</span>
+        <span class="float-item bow bow-three">🎀</span>
+        <span class="float-item bow bow-four">🎀</span>
+        <span class="float-item bow bow-five">🎀</span>
+
+        <span class="float-item champagne champagne-one">🥂</span>
+        <span class="float-item champagne champagne-two">🍾</span>
+        <span class="float-item champagne champagne-three">🥂</span>
+        <span class="float-item champagne champagne-four">🥂</span>
+
+        <span class="float-item butterfly butterfly-one">🦋</span>
+        <span class="float-item butterfly butterfly-two">🦋</span>
+
+        <span class="float-item heart heart-one">♡</span>
+        <span class="float-item heart heart-two">♥</span>
+        <span class="float-item heart heart-three">♡</span>
+
+        <span class="float-item sparkle sparkle-one">✧</span>
+        <span class="float-item sparkle sparkle-two">✦</span>
+        <span class="float-item sparkle sparkle-three">✧</span>
+        <span class="float-item sparkle sparkle-four">✦</span>
+        <span class="float-item sparkle sparkle-five">✧</span>
+
+        <span class="float-item star star-one">⋆</span>
+        <span class="float-item star star-two">✩</span>
+    </div>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>My Secret Diary <span>♡</span></h2>
+                <p>Your little corner of the world</p>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar">♡</div>
+                <div>
+                    <h3>Dear Me</h3>
+                    <p>My personal space</p>
+                </div>
+            </div>
+
+            <nav class="navigation">
+                <p class="nav-heading">MY SPACE</p>
+
+                <button type="button" class="active" data-section="home" onclick="showSection('home', this)">♡ Dashboard</button>
+                <button type="button" data-section="calendar" onclick="showSection('calendar', this)">▦ Memory Calendar</button>
+                <button type="button" data-section="diary" onclick="showSection('diary', this)">✎ Daily Diary</button>
+                <button type="button" data-section="mood" onclick="showSection('mood', this)">☁ Mood Tracker</button>
+                <button type="button" data-section="gratitude" onclick="showSection('gratitude', this)">✿ Gratitude & Affirmations</button>
+                <button type="button" data-section="analytics" onclick="showSection('analytics', this)">◷ Mood Analytics</button>
+
+                <p class="nav-heading">MY GROWTH</p>
+
+                <button type="button" data-section="selfcare" onclick="showSection('selfcare', this)">♡ Self-care & Habits</button>
+                <button type="button" data-section="dreams" onclick="showSection('dreams', this)">☆ Goals & Dreams</button>
+                <button type="button" data-section="vision" onclick="showSection('vision', this)">✧ Vision Board</button>
+                <button type="button" data-section="reflections" onclick="showSection('reflections', this)">❀ Reflections</button>
+
+                <p class="nav-heading">MY MEMORIES</p>
+
+                <button type="button" data-section="photos" onclick="showSection('photos', this)">▧ Photo Memories</button>
+                <button type="button" data-section="relationships" onclick="showSection('relationships', this)">♡ People I Love</button>
+                <button type="button" data-section="future" onclick="showSection('future', this)">✉ Letters to Future Me</button>
+                <button type="button" data-section="bucket" onclick="showSection('bucket', this)">✈ Bucket List & Travel</button>
+
+                <p class="nav-heading">MY FINANCES</p>
+                <button type="button" data-section="finance" onclick="showSection('finance', this)">$ Financial Diary</button>
+
+                <p class="nav-heading">PRIVATE SPACE</p>
+                <button type="button" data-section="vault" onclick="showSection('vault', this)">♧ Private Vault</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Version 2027</p>
+                <p>Designed by Yoyia ♡</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- DASHBOARD -->
+            <section id="home" class="page-section active">
+                <div class="welcome-header">
+                    <p class="eyebrow">A LITTLE SPACE FOR ME</p>
+                    <h1>Welcome back, beautiful ♡</h1>
+                    <p>Every day is another page in your story.</p>
+                </div>
+
+                <div class="dashboard-date">
+                    <span id="dashboardMonth">Your personal diary</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <p>Diary Entries</p>
+                        <h2 id="statDiaryEntries">0</h2>
+                        <span>Your thoughts, saved</span>
+                    </div>
+                    <div class="stat-card">
+                        <p>Latest Mood</p>
+                        <h2 id="statLatestMood">—</h2>
+                        <span>How you're feeling</span>
+                    </div>
+                    <div class="stat-card">
+                        <p>Net Balance</p>
+                        <h2 id="statSavings">0</h2>
+                        <span>Income and savings, less expenses</span>
+                    </div>
+                    <div class="stat-card">
+                        <p>Dreams</p>
+                        <h2 id="statDreams">0</h2>
+                        <span>Things to look forward to</span>
+                    </div>
+                    <div class="stat-card">
+                        <p>Habits Completed</p>
+                        <h2 id="statHabits">0</h2>
+                        <span>Showing up for yourself</span>
+                    </div>
+                    <div class="stat-card">
+                        <p>Photo Memories</p>
+                        <h2 id="statPhotos">0</h2>
+                        <span>Moments worth keeping</span>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h2>Your monthly progress ♡</h2>
+                    <div class="progress-track">
+                        <div id="monthlyProgressBar" class="progress-bar" style="width:0%"></div>
+                    </div>
+                    <p id="monthlyProgressText">0% of your monthly journey</p>
+                    <div class="progress-details">
+                        <p>Diary entries: <strong id="monthlyDiaryCount">0</strong></p>
+                        <p>Mood check-ins: <strong id="monthlyMoodCount">0</strong></p>
+                        <p>Gratitude notes: <strong id="monthlyGratitudeCount">0</strong></p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h2>A gentle reminder</h2>
+                    <p>You do not have to have everything figured out. You are allowed to grow slowly, change your mind, rest, begin again and become someone new.</p>
+                    <p class="highlight-text">Be proud of how far you've come. ♡</p>
+                </div>
+            </section>
+
+            <!-- MEMORY CALENDAR -->
+            <section id="calendar" class="page-section">
+                <div class="section-header">
+                    <p class="eyebrow">YOUR LITTLE TIMELINE</p>
+                    <h1>Memory Calendar ♡</h1>
+                    <p>Look back at the days that made your story.</p>
+                </div>
+                <div class="content-card">
+                    <div class="calendar-header">
+                        <button type="button" class="secondary-btn" onclick="changeCalendarMonth(-1)">← Previous</button>
+                        <h2 id="calendarMonthTitle">Calendar</h2>
+                        <button type="button" class="secondary-btn" onclick="changeCalendarMonth(1)">Next →</button>
+                    </div>
+                    <div id="memoryCalendar" class="calendar-grid"></div>
+                </div>
+                <div class="content-card">
+                    <h2 id="selectedCalendarDate">Select a date</h2>
+                    <div id="selectedCalendarEntries"><p>Your memories will appear here.</p></div>
+                    <button type="button" class="primary-btn" onclick="writeCalendarEntry()">Write about this day</button>
+                </div>
+            </section>
+
+            <!-- DAILY DIARY -->
+            <section id="diary" class="page-section">
+                <div class="section-header">
+                    <p class="eyebrow">A PAGE JUST FOR YOU</p>
+                    <h1>My Daily Diary ✎</h1>
+                    <p>Write freely. Your thoughts are welcome here.</p>
+                </div>
+                <div class="content-card">
+                    <h2 id="diaryFormTitle">Today's entry</h2>
+                    <label for="diaryTitle">Entry title</label>
+                    <input type="text" id="diaryTitle" placeholder="Give this memory a title...">
+                    <label for="diaryDate">Date</label>
+                    <input type="date" id="diaryDate">
+                    <label for="diaryMood">How are you feeling?</label>
+                    <select id="diaryMood">
+                        <option value="">Choose your mood</option>
+                        <option>Happy</option>
+                        <option>Grateful</option>
+                        <option>Peaceful</option>
+                        <option>Excited</option>
+                        <option>Sad</option>
+                        <option>Anxious</option>
+                        <option>Overwhelmed</option>
+                        <option>Tired</option>
+                        <option>Confused</option>
+                        <option>Hopeful</option>
+                    </select>
+                    <label for="diaryContent">Dear diary...</label>
+                    <textarea id="diaryContent" rows="9" placeholder="Today, I want to remember..."></textarea>
+                    <button type="button" class="primary-btn" id="diarySaveBtn" onclick="saveDiary()">Save my entry ♡</button>
+                    <button type="button" class="secondary-btn" id="diaryCancelBtn" onclick="cancelDiaryEdit()" style="display:none">Cancel editing</button>
+                </div>
+                <div class="content-card">
+                    <h2>My saved entries</h2>
+                    <div id="diaryEntries"><p>Your diary entries will appear here.</p></div>
+                </div>
+            </section>
+
+            <!-- MOOD TRACKER -->
+            <section id="mood" class="page-section">
+                <div class="section-header">
+                    <p class="eyebrow">CHECK IN WITH YOURSELF</p>
+                    <h1>Mood Tracker ☁</h1>
+                    <p>Every emotion deserves a little space.</p>
+                </div>
+                <div class="content-card">
+                    <h2>How are you feeling today?</h2>
+                    <input type="date" id="moodDate">
+                    <div class="mood-options">
+                        <button type="button" class="mood-option" onclick="selectMood('Happy', this)">😊<span>Happy</span></button>
+                        <button type="button" class="mood-option" onclick="selectMood('Loved', this)">🥰<span>Loved</span></button>
+                        <button type="button" class="mood-option" onclick="selectMood('Peaceful', this)">😌<span>Peaceful</span></button>
+                        <button type="button" class="mood-option" onclick="selectMood('Excited', this)">🤩<span>Excited</span></button>
+                        <button type="button" class="mood-option" onclick="selectMood('Sad', this)">😢<span>Sad</span></button>
+                        <button type="button" class="mood-option" onclick="selectMood('Anxious', this)">😟<span>Anxious</span></button>
+                        <button type="button" class="mood-option" onclick="selectMood('Angry', this)">😠<span>Angry</span></button>
+                        <button type="button" class="mood-option" onclick="selectMood('Tired', this)">🥱<span>Tired</span></button>
+                    </div>
+                    <input type="hidden" id="selectedMood">
+                    <label for="moodNote">What's on your mind?</label>
+                    <textarea id="moodNote" rows="4" placeholder="Tell yourself how today feels..."></textarea>
+                    <button type="button" class="primary-btn" onclick="saveMood()">Save mood</button>
+                </div>
+                <div class="content-card">
+                    <h2>My mood history</h2>
+                    <div id="moodEntries"></div>
+                </div>
+            </section>
+
+            <!-- GRATITUDE -->
+            <section id="gratitude" class="page-section">
+                <div class="section-header">
+                    <p class="eyebrow">FIND BEAUTY IN THE LITTLE THINGS</p>
+                    <h1>Gratitude & Affirmations ✿</h1>
+                    <p>A grateful heart notices the magic in ordinary days.</p>
+                </div>
+                <div class="content-card">
+                    <h2>Today I am grateful for...</h2>
+                    <input type="date" id="gratitudeDate">
+                    <label for="gratitudeOne">One thing</label>
+                    <input type="text" id="gratitudeOne" placeholder="Something that made you smile...">
+                    <label for="gratitudeTwo">Another thing</label>
+                    <input type="text" id="gratitudeTwo" placeholder="Something you appreciate...">
+                    <label for="gratitudeThree">One more thing</label>
+                    <input type="text" id="gratitudeThree" placeholder="Something you don't take for granted...">
+                    <label for="affirmation">Today's affirmation</label>
+                    <textarea id="affirmation" rows="3" placeholder="I am worthy of beautiful things..."></textarea>
+                    <button type="button" class="primary-btn" onclick="saveGratitude()">Save gratitude ♡</button>
+                </div>
+                <div class="content-card">
+                    <h2>My gratitude journal</h2>
+                    <div id="gratitudeEntries"></div>
+                </div>
+            </section>
+
+            <!-- ANALYTICS -->
+            <section id="analytics" class="page-section">
+                <div class="section-header">
+                    <p class="eyebrow">UNDERSTANDING YOURSELF</p>
+                    <h1>Mood Analytics ◷</h1>
+                    <p>Notice patterns and celebrate your emotional journey.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card"><p>Total check-ins</p><h2 id="analyticsTotalMoods">0</h2></div>
+                    <div class="stat-card"><p>This month</p><h2 id="analyticsMonthlyMoods">0</h2></div>
+                    <div class="stat-card"><p>Most common mood</p><h2 id="analyticsTopMood">—</h2></div>
+                </div>
+                <div class="content-card"><h2>Your last seven days</h2><div id="moodWeeklyChart"></div></div>
+                <div class="content-card"><h2>Your mood history</h2><div id="analyticsMoodHistory"></div></div>
+            </section>
+
+            <!-- SELF CARE -->
+            <section id="selfcare" class="page-section">
+                <div class="section-header">
+                    <p class="eyebrow">SHOW UP FOR YOURSELF</p>
+                    <h1>Self-care & Habits ♡</h1>
+                    <p>Small acts of love, repeated every day.</p>
+                </div>
+                <div class="content-card">
+                    <h2>My daily habits</h2>
+                    <input type="date" id="habitDate">
+                    <div class="habit-list">
+                        <label><input type="checkbox" id="habitWater"> Drink enough water</label>
+                        <label><input type="checkbox" id="habitSkincare"> Skincare routine</label>
+                        <label><input type="checkbox" id="habitExercise"> Move my body</label>
+                        <label><input type="checkbox" id="habitReading"> Read something</label>
+                        <label><input type="checkbox" id="habitPrayer"> Prayer / quiet time</label>
+                        <label><input type="checkbox" id="habitSleep"> Get enough rest</label>
+                        <label><input type="checkbox" id="habitJournal"> Journal my thoughts</label>
+                        <label><input type="checkbox" id="habitMoney"> Track my spending</label>
+                    </div>
+                    <button type="button" class="primary-btn" onclick="saveHabits()">Save today's habits</button>
+                </div>
+                <div class="content-card"><h2>My habit history</h2><div id="habitEntries"></div></div>
+            </section>
+
+            <!-- PHOTOS -->
+            <section id="photos" class="page-section">
+                <div class="section-header">
+                    <p class="eyebrow">MOMENTS THAT MATTER</p>
+                    <h1>Photo Memories ▧</h1>
+                    <p>Keep the moments you never want to forget.</p>
+                </div>
+                <div class="content-card">
+                    <h2>Add a memory</h2>
+                    <label for="photoTitle">Memory title</label>
+                    <input type="text" id="photoTitle" placeholder="A beautiful afternoon...">
+                    <label for="photoDate">Date</label>
+                    <input type="date" id="photoDate">
+                    <label for="photoDescription">Memory description</label>
+                    <textarea id="photoDescription" rows="3" placeholder="Tell the story behind this picture..."></textarea>
+                    <label for="photoUpload">Choose a photo</label>
+                    <input type="file" id="photoUpload" accept="image/*">
+                    <button type="button" class="primary-btn" onclick="savePhoto()">Save photo memory</button>
+                </div>
+                <div class="content-card"><h2>My scrapbook</h2><div id="photoEntries" class="photo-gallery"></div></div>
+            </section>
+
+            <!-- DREAMS -->
+            <section id="dreams" class="page-section">
+                <div class="section-header">
+                    <p class="eyebrow">DREAM WITHOUT LIMITS</p>
+                    <h1>Goals & Dreams ☆</h1>
+                    <p>Your dreams deserve a place to grow.</p>
+                </div>
+                <div class="content-card">
+                    <h2>Add a dream</h2>
+                    <input type="text" id="dreamTitle" placeholder="What do you want to achieve?">
+                    <textarea id="dreamDescription" rows="3" placeholder="Describe your dream..."></textarea>
+                    <label for="dreamDeadline">Target date</label>
+                    <input type="date" id="dreamDeadline">
+                    <button type="button" class="primary-btn" onclick="addItem('dream')">Add to my dreams ♡</button>
+                </div>
+                <div class="content-card"><h2>My dreams and goals</h2><div id="dreamEntries"></div></div>
+            </section>
+
+            <!-- VISION BOARD -->
+            <section id="vision" class="page-section">
+                <div class="section-header">
+                    <p class="eyebrow">PICTURE YOUR FUTURE</p>
+                    <h1>My Vision Board ✧</h1>
+                    <p>Give your future a beautiful picture.</p>
+                </div>
+                <div class="content-card">
+                    <h2>Add a vision</h2>
+                    <label for="visionTitle">What are you visualising?</label>
+                    <input type="text" id="visionTitle" placeholder="My dream home...">
+                    <label for="visionImage">Image URL</label>
+                    <input type="url" id="visionImage" placeholder="Paste an image URL">
+                    <label for="visionDescription">Why does this matter?</label>
+                    <textarea id="visionDescription" rows="3" placeholder="Write about the future you want..."></textarea>
+                    <button type="button" class="primary-btn" onclick="saveVisionImages()">Save to vision board</button>
+                </div>
+                <div class="content-card"><h2>My future looks beautiful</h2><div id="visionEntries" class="photo-gallery"></div></div>
+            </section>
+
+            <!-- RELATIONSHIPS -->
+            <section id="relationships" class="page-section">
+                <div class="section-header">
+                    <p class="eyebrow">THE PEOPLE WHO MAKE LIFE SPECIAL</p>
+                    <h1>People I Love ♡</h1>
+                    <p>Keep the stories, memories and little things about your favourite people.</p>
+                </div>
+                <div class="content-card">
+                    <h2>Save a memory</h2>
+                    <label for="personName">Person's name</label>
+                    <input type="text" id="personName" placeholder="Their name...">
+                    <label for="personType">Relationship</label>
+                    <select id="personType">
+                        <option value="Family">Family</option>
+                        <option value="Friend">Friend</option>
+                        <option value="Partner">Partner</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <label for="personDate">Memory date</label>
+                    <input type="date" id="personDate">
+                    <label for="personMemory">Our memory</label>
+                    <textarea id="personMemory" rows="4" placeholder="Something I want to remember about them..."></textarea>
+                    <button type="button" class="primary-btn" onclick="savePerson()">Save memory ♡</button>
+                </div>
+                <div class="content-card"><h2>My favourite people</h2><div id="peopleEntries"></div></div>
+            </section>
+
+            <!-- FINANCE -->
+            <section id="finance" class="page-section">
+                <div class="section-header">
+                    <p class="eyebrow">BUILDING A BEAUTIFUL FUTURE</p>
+                    <h1>My Financial Diary $</h1>
+                    <p>Be intentional with your money and celebrate every little saving.</p>
+                </div>
+                <div class="content-card">
+                    <h2>Record a transaction</h2>
+                    <label for="moneyType">Transaction type</label>
+                    <select id="moneyType">
+                        <option value="Income">Income</option>
+                        <option value="Expense">Expense</option>
+                        <option value="Saving">Saving</option>
+                    </select>
+                    <label for="moneyAmount">Amount (KES)</label>
+                    <input type="number" id="moneyAmount" min="0" step="0.01" placeholder="0.00">
+                    <label for="moneyCategory">Category</label>
+                    <input type="text" id="moneyCategory" placeholder="Rent, food, salary, savings...">
+                    <label for="moneyDate">Date</label>
+                    <input type="date" id="moneyDate">
+                    <label for="moneyNote">Notes</label>
+                    <textarea id="moneyNote" rows="3" placeholder="Add a little note..."></textarea>
+                    <button type="button" class="primary-btn" onclick="saveMoney()">Save transaction</button>
+                </div>
+                <div class="content-card"><h2>My financial records</h2><div id="moneyEntries"></div></div>
+            </section>
+
+            <!-- FUTURE LETTERS -->
+            <section id="future" class="page-section">
+                <div class="section-header">
+                    <p class="eyebrow">A MESSAGE THROUGH TIME</p>
+                    <h1>Letters to Future Me ✉</h1>
+                    <p>Write a letter to the person you are becoming.</p>
+                </div>
+                <div class="content-card">
+                    <h2>Dear future me...</h2>
+                    <label for="futureTitle">Letter title</label>
+                    <input type="text" id="futureTitle" placeholder="A letter to my future self...">
+                    <label for="futureContent">Your letter</label>
+                    <textarea id="futureContent" rows="9" placeholder="Dear future me, I hope you are happy..."></textarea>
+                    <label for="futureOpenDate">Open this letter on</label>
+                    <input type="date" id="futureOpenDate">
+                    <button type="button" class="primary-btn" onclick="saveFutureLetter()">Seal my letter ♡</button>
+                </div>
+                <div class="content-card"><h2>My letters</h2><div id="futureEntries"></div></div>
+            </section>
+
+            <!-- REFLECTIONS -->
+            <section id="reflections" class="page-section">
+                <div class="section-header">
+                    <p class="eyebrow">LOOK HOW FAR YOU HAVE COME</p>
+                    <h1>Monthly & Yearly Reflections ❀</h1>
+                    <p>Celebrate your growth, lessons and new beginnings.</p>
+                </div>
+                <div class="content-card">
+                    <h2>My reflection</h2>
+                    <label for="reflectionMonth">Month</label>
+                    <select id="reflectionMonth">
+                        <option value="January">January</option>
+                        <option value="February">February</option>
+                        <option value="March">March</option>
+                        <option value="April">April</option>
+                        <option value="May">May</option>
+                        <option value="June">June</option>
+                        <option value="July">July</option>
+                        <option value="August">August</option>
+                        <option value="September">September</option>
+                        <option value="October">October</option>
+                        <option value="November">November</option>
+                        <option value="December">December</option>
+                    </select>
+                    <label for="reflectionYear">Year</label>
+                    <input type="number" id="reflectionYear" value="2027">
+                    <label for="reflectionWins">My wins</label>
+                    <textarea id="reflectionWins" rows="3" placeholder="What went well?"></textarea>
+                    <label for="reflectionChallenges">My challenges</label>
+                    <textarea id="reflectionChallenges" rows="3" placeholder="What was difficult?"></textarea>
+                    <label for="reflectionLessons">What I learned</label>
+                    <textarea id="reflectionLessons" rows="3" placeholder="What did this month teach me?"></textarea>
+                    <label for="reflectionGoals">My next goals</label>
+                    <textarea id="reflectionGoals" rows="3" placeholder="What do I want to work towards?"></textarea>
+                    <button type="button" class="primary-btn" onclick="saveReflection()">Save my reflection</button>
+                </div>
+                <div class="content-card"><h2>My reflections</h2><div id="reflectionEntries"></div></div>
+            </section>
+
+            <!-- BUCKET LIST -->
+            <section id="bucket" class="page-section">
+                <div class="section-header">
+                    <p class="eyebrow">LIFE IS AN ADVENTURE</p>
+                    <h1>Bucket List & Travel ✈</h1>
+                    <p>Collect experiences, not just things.</p>
+                </div>
+                <div class="content-card">
+                    <h2>Add a place or experience</h2>
+                    <label for="travelPlace">Destination / experience</label>
+                    <input type="text" id="travelPlace" placeholder="A place I want to visit...">
+                    <label for="travelDate">Planned date</label>
+                    <input type="date" id="travelDate">
+                    <label for="travelNotes">Why is it on my list?</label>
+                    <textarea id="travelNotes" rows="3" placeholder="What makes this special?"></textarea>
+                    <button type="button" class="primary-btn" onclick="saveTravel()">Add to my bucket list</button>
+                </div>
+                <div class="content-card"><h2>My adventures</h2><div id="travelEntries"></div></div>
+            </section>
+
+            <!-- PRIVATE VAULT -->
+            <section id="vault" class="page-section">
+                <div class="section-header">
+                    <p class="eyebrow">YOUR PRIVATE LITTLE WORLD</p>
+                    <h1>Private Vault ♧</h1>
+                    <p>A password-protected space for your most private thoughts.</p>
+                </div>
+
+                <div class="content-card" id="vaultSetup" hidden>
+                    <h2>Create your private vault</h2>
+                    <p>Create a password to protect your private entries. Keep your password safe.</p>
+                    <label for="vaultNewPassword">Create password</label>
+                    <input type="password" id="vaultNewPassword" placeholder="Enter a strong password" autocomplete="new-password">
+                    <label for="vaultConfirmPassword">Confirm password</label>
+                    <input type="password" id="vaultConfirmPassword" placeholder="Enter your password again" autocomplete="new-password">
+                    <p id="vaultLoginMessage"></p>
+                    <button type="button" class="primary-btn" onclick="setupVault()">Create my vault</button>
+                </div>
+
+                <div class="content-card" id="vaultUnlock" hidden>
+                    <h2>Welcome to your private vault ♡</h2>
+                    <label for="vaultLoginPassword">Your password</label>
+                    <input type="password" id="vaultLoginPassword" placeholder="Enter your vault password" autocomplete="current-password">
+                    <p id="vaultUnlockMessage"></p>
+                    <button type="button" class="primary-btn" onclick="unlockVault()">Unlock my vault</button>
+                </div>
+
+                <div id="vaultWorkspace" class="content-card" hidden>
+                    <div class="vault-heading">
+                        <h2>My private entries</h2>
+                        <button type="button" class="secondary-btn" onclick="lockVault()">Lock vault</button>
+                    </div>
+                    <label for="vaultTitle">Entry title</label>
+                    <input type="text" id="vaultTitle" placeholder="A secret thought...">
+                    <label for="vaultContent">Your private entry</label>
+                    <textarea id="vaultContent" rows="7" placeholder="This space belongs only to you..."></textarea>
+                    <button type="button" class="primary-btn" onclick="saveVault()">Save private entry</button>
+                    <div class="vault-backup-actions">
+                        <button type="button" class="secondary-btn" onclick="exportVaultBackup()">Export backup</button>
+                    </div>
+                    <div id="vaultEntries"></div>
+                </div>
+
+                <div class="content-card" id="vaultRestore">
+                    <h2>Restore a backup</h2>
+                    <p>Have a backup from another device? Choose the file here, then unlock with that vault's password.</p>
+                    <label for="vaultBackupFile">Backup file</label>
+                    <input type="file" id="vaultBackupFile" accept=".json,application/json" onchange="importVaultBackup()">
+                </div>
+            </section>
+
+            <footer class="main-footer">
+                <p>My Secret Diary ♡</p>
+                <p>Version 2027 · Designed by Yoyia</p>
+                <p>Made with love, memories and a little magic.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+/* =====================================================
+           MY SECRET DIARY ♡ · Script.js · Version 2027
+           ===================================================== */
+
+"use strict";
+
+const STORAGE_KEY = "mySecretDiary2027";
+const VAULT_KEY = "mySecretDiaryVault";
+const CATEGORIES = ["diaries", "moods", "gratitude", "habits", "photos", "dreams", "vision", "relationships", "finances", "letters", "reflections", "travels"];
+const habitIds = ["habitWater", "habitSkincare", "habitExercise", "habitReading", "habitPrayer", "habitSleep", "habitJournal", "habitMoney"];
+const NO_ROOM = "This device has no room for more memories right now. Try a smaller photo, or remove something first.";
+const VAULT_NEEDS_SECURE = "Your private vault needs a secure connection (https or localhost) to work.";
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+
+/* -------------------------------
+           STORAGE
+-------------------------------- */
+
+const store = {
+            get(key) {
+                try { return localStorage.getItem(key); } catch (error) { return null; }
+            },
+            set(key, value) {
+                try { localStorage.setItem(key, value); return true; } catch (error) { return false; }
+            }
+};
+
+function loadData() {
+            const raw = store.get(STORAGE_KEY);
+            let data = {};
+            try {
+                const parsed = JSON.parse(raw || "{}");
+                if (parsed && typeof parsed === "object") data = parsed;
+            } catch (error) {
+                if (raw) store.set(STORAGE_KEY + "_unreadable_backup", raw);
+            }
+            CATEGORIES.forEach(key => {
+                if (!Array.isArray(data[key])) data[key] = [];
+            });
+            return data;
+}
+
+let diaryData = loadData();
+let selectedMoodValue = "";
+let selectedCalendarDay = "";
+let calendarDate = new Date();
+let unlockedVaultPassword = null;
+
+function persist() {
+            return store.set(STORAGE_KEY, JSON.stringify(diaryData));
+}
+
+function saveStorage() {
+            const saved = persist();
+            if (!saved) showMessage(NO_ROOM);
+            refreshViews();
+            return saved;
+}
+
+function addEntry(type, entry) {
+            entry.id = makeId();
+            diaryData[type].unshift(entry);
+            if (persist()) {
+                refreshViews();
+                return true;
+            }
+            diaryData[type].shift();
+            showMessage(NO_ROOM);
+            return false;
+}
+
+/* -------------------------------
+           HELPERS
+-------------------------------- */
+
+const byId = id => document.getElementById(id);
+
+function getValue(id) {
+            const element = byId(id);
+            return element ? element.value.trim() : "";
+}
+
+function setValue(value, ...ids) {
+            ids.forEach(id => {
+                const element = byId(id);
+                if (element) element.value = value;
+            });
+}
+
+function clearFields(...ids) {
+            setValue("", ...ids);
+}
+
+function setText(id, text) {
+            const element = byId(id);
+            if (element) element.textContent = text;
+}
+
+function setHTML(id, html) {
+            const element = byId(id);
+            if (element) element.innerHTML = html;
+}
+
+function setDisplay(id, show) {
+            const element = byId(id);
+            if (element) element.style.display = show ? "block" : "none";
+}
+
+const dateKey = date => new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const today = () => dateKey(new Date());
+const makeId = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
+const kes = value => "KES " + Number(value || 0).toLocaleString("en-KE");
+const showMessage = message => alert(message);
+
+function formatDate(value) {
+            if (!value) return "";
+            const date = new Date(value + "T00:00:00");
+            return isNaN(date) ? value : date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
+function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, character => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+            })[character]);
+}
+
+function emptyMessage(message = "Nothing here yet ♡") {
+            return `<p class="empty-message">${escapeHTML(message)}</p>`;
+}
+
+function createCard(title, description, date, type, id, extra = "", editable = false) {
+            return `
+                <article class="entry-card">
+                    <div class="entry-card-content">
+                        <h3>${escapeHTML(title || "Untitled")}</h3>
+                        ${date ? `<small>${escapeHTML(formatDate(date))}</small>` : ""}
+                        <p>${escapeHTML(description || "")}</p>
+                        ${extra}
+                    </div>
+                    ${editable ? `<button type="button" class="secondary-btn edit-btn" onclick="editDiary('${id}')">Edit</button>` : ""}
+                    <button type="button" class="delete-btn" onclick="deleteEntry('${type}', '${id}', this)">Delete</button>
+                </article>`;
+}
+
+function renderList(containerId, items, emptyText, toCard) {
+            setHTML(containerId, items.length ? items.map(item => toCard(item)).join("") : emptyMessage(emptyText));
+}
+
+function checkbox(checked, handler, label) {
+            return `<label class="goal-check"><input type="checkbox" ${checked ? "checked" : ""} onchange="${handler}"> ${label}</label>`;
+}
+
+/* -------------------------------
+           NAVIGATION AND REFRESH
+-------------------------------- */
+
+function showSection(sectionId, button) {
+            document.querySelectorAll(".page-section").forEach(section => {
+                section.classList.toggle("active", section.id === sectionId);
+            });
+
+            const current = button || document.querySelector(`.navigation button[data-section="${sectionId}"]`);
+            document.querySelectorAll(".navigation button").forEach(item => {
+                item.classList.toggle("active", item === current);
+            });
+
+            refreshViews();
+}
+
+function refreshViews() {
+            renderDashboard();
+            renderMoodAnalytics();
+            renderMemoryCalendar();
+}
+
+/* Two-step delete: works even where confirm() dialogs are blocked */
+let pendingDelete = null;
+
+function resetDeleteButton(button) {
+            if (button) {
+                button.textContent = "Delete";
+                button.classList.remove("confirming");
+            }
+}
+
+function confirmDelete(key, button) {
+            if (pendingDelete && pendingDelete.key === key) {
+                clearTimeout(pendingDelete.timer);
+                pendingDelete = null;
+                return true;
+            }
+            if (pendingDelete) {
+                clearTimeout(pendingDelete.timer);
+                resetDeleteButton(pendingDelete.button);
+            }
+            const timer = setTimeout(() => {
+                resetDeleteButton(button);
+                pendingDelete = null;
+            }, 4000);
+            pendingDelete = { key, button, timer };
+            if (button) {
+                button.textContent = "Tap again to delete";
+                button.classList.add("confirming");
+            }
+            return false;
+}
+
+function deleteEntry(type, id, button) {
+            if (!confirmDelete(`${type}:${id}`, button)) return;
+            diaryData[type] = diaryData[type].filter(entry => entry.id !== id);
+            if (type === "diaries" && id === editingDiaryId) resetDiaryForm();
+            saveStorage();
+            loadAll();
+}
+
+/* -------------------------------
+           DAILY DIARY
+-------------------------------- */
+
+function saveDiary() {
+            const title = getValue("diaryTitle");
+            const content = getValue("diaryContent");
+
+            if (!title && !content) {
+                showMessage("Please write something in your diary first ♡");
+                return;
+            }
+
+            const date = getValue("diaryDate") || today();
+            const mood = getValue("diaryMood");
+
+            const existing = editingDiaryId && diaryData.diaries.find(item => item.id === editingDiaryId);
+            if (existing) {
+                Object.assign(existing, { title, date, mood, content });
+                if (!saveStorage()) return;
+
+                resetDiaryForm();
+                displayDiary();
+                showMessage("Your diary entry has been updated ♡");
+                return;
+            }
+
+            if (!addEntry("diaries", { title, date, mood, content })) return;
+
+            clearFields("diaryTitle", "diaryContent");
+            displayDiary();
+            showMessage("Your diary entry has been saved ♡");
+}
+
+function displayDiary() {
+            renderList("diaryEntries", diaryData.diaries, "Your diary is waiting for its first story ♡", entry =>
+                createCard(entry.title, entry.content, entry.date, "diaries", entry.id,
+                    entry.mood ? `<small>Mood: ${escapeHTML(entry.mood)}</small>` : "", true));
+}
+
+/* Editing a saved diary entry */
+
+let editingDiaryId = null;
+
+function setDiaryEditing(editing) {
+            setText("diaryFormTitle", editing ? "Edit entry" : "Today's entry");
+            setText("diarySaveBtn", editing ? "Update entry ♡" : "Save my entry ♡");
+            const cancel = byId("diaryCancelBtn");
+            if (cancel) cancel.style.display = editing ? "inline-flex" : "none";
+}
+
+function resetDiaryForm() {
+            editingDiaryId = null;
+            clearFields("diaryTitle", "diaryContent");
+            setValue(today(), "diaryDate");
+            setValue("", "diaryMood");
+            setDiaryEditing(false);
+}
+
+function editDiary(id) {
+            const entry = diaryData.diaries.find(item => item.id === id);
+            if (!entry) return;
+
+            editingDiaryId = id;
+            setValue(entry.title || "", "diaryTitle");
+            setValue(entry.date || today(), "diaryDate");
+            setValue(entry.mood || "", "diaryMood");
+            setValue(entry.content || "", "diaryContent");
+            setDiaryEditing(true);
+
+            const title = byId("diaryTitle");
+            if (title) title.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (title) title.focus();
+}
+
+function cancelDiaryEdit() {
+            resetDiaryForm();
+}
+
+/* -------------------------------
+           MOOD TRACKER
+-------------------------------- */
+
+function selectMood(mood, button) {
+            selectedMoodValue = mood;
+            setValue(mood, "selectedMood");
+            document.querySelectorAll(".mood-option").forEach(option => {
+                option.classList.toggle("selected", option === button);
+            });
+}
+
+function saveMood() {
+            if (!selectedMoodValue) {
+                showMessage("Please select your mood first ♡");
+                return;
+            }
+
+            const entry = { mood: selectedMoodValue, date: getValue("moodDate") || today(), note: getValue("moodNote") };
+            if (!addEntry("moods", entry)) return;
+
+            selectedMoodValue = "";
+            setValue("", "selectedMood");
+            clearFields("moodNote");
+            document.querySelectorAll(".mood-option").forEach(option => option.classList.remove("selected"));
+
+            displayMoods();
+            showMessage("Your mood has been recorded ♡");
+}
+
+function displayMoods() {
+            renderList("moodEntries", diaryData.moods, "Your mood journey starts here ♡", entry =>
+                createCard(entry.mood, entry.note, entry.date, "moods", entry.id));
+}
+
+/* -------------------------------
+           GRATITUDE
+-------------------------------- */
+
+function saveGratitude() {
+            const entry = {
+                one: getValue("gratitudeOne"),
+                two: getValue("gratitudeTwo"),
+                three: getValue("gratitudeThree"),
+                affirmation: getValue("affirmation")
+            };
+
+            if (!Object.values(entry).some(Boolean)) {
+                showMessage("Write at least one thing you are grateful for ♡");
+                return;
+            }
+
+            entry.date = getValue("gratitudeDate") || today();
+            if (!addEntry("gratitude", entry)) return;
+
+            clearFields("gratitudeOne", "gratitudeTwo", "gratitudeThree", "affirmation");
+            displayGratitude();
+            showMessage("Your gratitude entry has been saved ♡");
+}
+
+function displayGratitude() {
+            renderList("gratitudeEntries", diaryData.gratitude, "Your gratitude journal starts here ♡", entry =>
+                createCard("Gratitude journal",
+                    [entry.one, entry.two, entry.three, entry.affirmation && "Affirmation: " + entry.affirmation]
+                        .filter(Boolean).join("\n"),
+                    entry.date, "gratitude", entry.id));
+}
+
+/* -------------------------------
+           SELF-CARE AND HABITS
+-------------------------------- */
+
+function saveHabits() {
+            const date = getValue("habitDate") || today();
+            const values = {};
+            habitIds.forEach(id => {
+                values[id] = !!(byId(id) && byId(id).checked);
+            });
+
+            const index = diaryData.habits.findIndex(item => item.date === date);
+            if (index >= 0) {
+                diaryData.habits[index] = { ...diaryData.habits[index], ...values };
+            } else {
+                diaryData.habits.unshift({ id: makeId(), date, ...values });
+            }
+
+            if (!saveStorage()) return;
+            displayHabits();
+            showMessage("Your self-care progress has been saved ♡");
+}
+
+function loadHabits() {
+            const date = getValue("habitDate") || today();
+            const entry = diaryData.habits.find(item => item.date === date);
+            habitIds.forEach(id => {
+                const element = byId(id);
+                if (element) element.checked = !!(entry && entry[id]);
+            });
+}
+
+function displayHabits() {
+            renderList("habitEntries", diaryData.habits, "Your self-care journey starts here ♡", entry => {
+                const done = habitIds.filter(id => entry[id]).length;
+                return createCard(`${done}/${habitIds.length} habits completed`, "Daily self-care progress", entry.date, "habits", entry.id);
+            });
+}
+
+/* -------------------------------
+           PHOTO MEMORIES
+-------------------------------- */
+
+function shrinkImage(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(reader.error);
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error("Not an image"));
+                    img.onload = () => {
+                        const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+                        const canvas = document.createElement("canvas");
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        const context = canvas.getContext("2d");
+                        context.fillStyle = "#ffffff";
+                        context.fillRect(0, 0, canvas.width, canvas.height);
+                        context.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL("image/jpeg", 0.85));
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+}
+
+async function savePhoto() {
+            const title = getValue("photoTitle");
+            const description = getValue("photoDescription");
+            const input = byId("photoUpload");
+            const file = input && input.files[0];
+
+            if (!title && !description && !file) {
+                showMessage("Please add a title, description or photo ♡");
+                return;
+            }
+
+            let image = "";
+            if (file) {
+                try {
+                    image = await shrinkImage(file);
+                } catch (error) {
+                    showMessage("That file could not be read as a photo. Please try another one.");
+                    return;
+                }
+            }
+
+            const entry = { title, date: getValue("photoDate") || today(), description, image };
+            if (!addEntry("photos", entry)) return;
+
+            clearFields("photoTitle", "photoDescription");
+            if (input) input.value = "";
+            displayPhotos();
+            showMessage("Your photo memory has been saved ♡");
+}
+
+function displayPhotos() {
+            renderList("photoEntries", diaryData.photos, "Your beautiful memories will appear here ♡", entry =>
+                createCard(entry.title, entry.description, entry.date, "photos", entry.id,
+                    entry.image ? `<img src="${escapeHTML(entry.image)}" alt="Photo memory">` : ""));
+}
+
+/* -------------------------------
+           DREAMS AND GOALS
+-------------------------------- */
+
+function addItem(type) {
+            if (type !== "dream") return;
+
+            const title = getValue("dreamTitle");
+            if (!title) {
+                showMessage("Please enter your dream or goal ♡");
+                return;
+            }
+
+            const entry = { title, description: getValue("dreamDescription"), deadline: getValue("dreamDeadline"), completed: false };
+            if (!addEntry("dreams", entry)) return;
+
+            clearFields("dreamTitle", "dreamDescription", "dreamDeadline");
+            displayDreams();
+            showMessage("Your dream has been added ♡");
+}
+
+function displayDreams() {
+            renderList("dreamEntries", diaryData.dreams, "Dream big, beautiful soul ♡", entry => {
+                const details = [entry.description, entry.deadline ? "Target date: " + formatDate(entry.deadline) : ""]
+                    .filter(Boolean).join("\n");
+                return createCard(entry.title, details, "", "dreams", entry.id,
+                    checkbox(entry.completed, `toggleGoal('${entry.id}')`, "Completed"));
+            });
+}
+
+function toggleGoal(id) {
+            const entry = diaryData.dreams.find(item => item.id === id);
+            if (!entry) return;
+            entry.completed = !entry.completed;
+            saveStorage();
+            displayDreams();
+}
+
+/* -------------------------------
+           VISION BOARD
+-------------------------------- */
+
+function saveVisionImages() {
+            const entry = {
+                title: getValue("visionTitle"),
+                image: getValue("visionImage"),
+                description: getValue("visionDescription")
+            };
+
+            if (!entry.title && !entry.image && !entry.description) {
+                showMessage("Please add something to your vision board ♡");
+                return;
+            }
+
+            if (!addEntry("vision", entry)) return;
+
+            clearFields("visionTitle", "visionImage", "visionDescription");
+            displayVisionImages();
+            showMessage("Your vision board has been updated ♡");
+}
+
+function displayVisionImages() {
+            renderList("visionEntries", diaryData.vision, "Picture the life you are creating ♡", entry =>
+                createCard(entry.title, entry.description, "", "vision", entry.id,
+                    entry.image ? `<img src="${escapeHTML(entry.image)}" alt="Vision board image">` : ""));
+}
+
+/* -------------------------------
+           PEOPLE I LOVE
+-------------------------------- */
+
+function savePerson() {
+            const name = getValue("personName");
+            const memory = getValue("personMemory");
+
+            if (!name && !memory) {
+                showMessage("Please add a name or a memory ♡");
+                return;
+            }
+
+            const entry = { name, type: getValue("personType"), date: getValue("personDate") || today(), memory };
+            if (!addEntry("relationships", entry)) return;
+
+            clearFields("personName", "personMemory");
+            displayPeople();
+            showMessage("Your memory has been saved ♡");
+}
+
+function displayPeople() {
+            renderList("peopleEntries", diaryData.relationships, "Keep the people you love close ♡", entry =>
+                createCard(entry.name || entry.type || "Special memory",
+                    [entry.type, entry.memory].filter(Boolean).join("\n"),
+                    entry.date, "relationships", entry.id));
+}
+
+/* -------------------------------
+           FINANCIAL DIARY
+-------------------------------- */
+
+function saveMoney() {
+            const amount = Number(getValue("moneyAmount"));
+
+            if (!amount || amount <= 0) {
+                showMessage("Please enter a valid amount ♡");
+                return;
+            }
+
+            const entry = {
+                type: getValue("moneyType"),
+                amount,
+                category: getValue("moneyCategory"),
+                date: getValue("moneyDate") || today(),
+                note: getValue("moneyNote")
+            };
+            if (!addEntry("finances", entry)) return;
+
+            clearFields("moneyAmount", "moneyNote");
+            displayMoney();
+            showMessage("Your financial entry has been saved ♡");
+}
+
+function displayMoney() {
+            renderList("moneyEntries", diaryData.finances, "Your financial journey starts here ♡", entry =>
+                createCard(`${entry.type || "Transaction"} — ${kes(entry.amount)}`,
+                    [entry.category, entry.note].filter(Boolean).join("\n"),
+                    entry.date, "finances", entry.id));
+}
+
+/* -------------------------------
+           LETTERS TO FUTURE ME
+-------------------------------- */
+
+function saveFutureLetter() {
+            const content = getValue("futureContent");
+
+            if (!content) {
+                showMessage("Write a letter to your future self first ♡");
+                return;
+            }
+
+            const entry = {
+                title: getValue("futureTitle"),
+                content,
+                openDate: getValue("futureOpenDate") || today(),
+                date: today()
+            };
+            if (!addEntry("letters", entry)) return;
+
+            clearFields("futureTitle", "futureContent");
+            displayFutureLetters();
+            showMessage("Your letter has been sealed ♡");
+}
+
+function displayFutureLetters() {
+            renderList("futureEntries", diaryData.letters, "A little message for the future ♡", entry => {
+                const sealed = entry.openDate > today();
+                return createCard(
+                    entry.title || "A letter to my future self",
+                    sealed ? `Sealed until ${formatDate(entry.openDate)} ♡` : entry.content,
+                    entry.date, "letters", entry.id
+                );
+            });
+}
+
+/* -------------------------------
+           MONTHLY AND YEARLY REFLECTIONS
+-------------------------------- */
+
+function saveReflection() {
+            const entry = {
+                month: getValue("reflectionMonth"),
+                year: getValue("reflectionYear") || String(new Date().getFullYear()),
+                wins: getValue("reflectionWins"),
+                challenges: getValue("reflectionChallenges"),
+                lessons: getValue("reflectionLessons"),
+                goals: getValue("reflectionGoals")
+            };
+
+            if (!entry.wins && !entry.challenges && !entry.lessons && !entry.goals) {
+                showMessage("Please write something about your reflection ♡");
+                return;
+            }
+
+            entry.date = today();
+            if (!addEntry("reflections", entry)) return;
+
+            clearFields("reflectionWins", "reflectionChallenges", "reflectionLessons", "reflectionGoals");
+            displayReflections();
+            showMessage("Your reflection has been saved ♡");
+}
+
+function displayReflections() {
+            renderList("reflectionEntries", diaryData.reflections, "Celebrate how far you have come ♡", entry => {
+                const sections = [["Wins", entry.wins], ["Challenges", entry.challenges], ["Lessons", entry.lessons], ["Goals", entry.goals]];
+                const text = sections.filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`).join("\n");
+                return createCard(`${entry.month || "Reflection"} ${entry.year || ""}`, text, entry.date, "reflections", entry.id);
+            });
+}
+
+/* -------------------------------
+           BUCKET LIST AND TRAVEL
+-------------------------------- */
+
+function saveTravel() {
+            const place = getValue("travelPlace");
+
+            if (!place) {
+                showMessage("Please enter a place for your bucket list ♡");
+                return;
+            }
+
+            const entry = { place, date: getValue("travelDate"), notes: getValue("travelNotes"), completed: false };
+            if (!addEntry("travels", entry)) return;
+
+            clearFields("travelPlace", "travelNotes");
+            displayTravel();
+            showMessage("Your bucket list has been updated ♡");
+}
+
+function displayTravel() {
+            renderList("travelEntries", diaryData.travels, "The world is waiting for you ♡", entry =>
+                createCard(entry.place, entry.notes, entry.date, "travels", entry.id,
+                    checkbox(entry.completed, `toggleTravel('${entry.id}')`, "Visited")));
+}
+
+function toggleTravel(id) {
+            const entry = diaryData.travels.find(item => item.id === id);
+            if (!entry) return;
+            entry.completed = !entry.completed;
+            saveStorage();
+            displayTravel();
+}
+
+/* -------------------------------
+           MEMORY CALENDAR
+-------------------------------- */
+
+function changeCalendarMonth(amount) {
+            calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + amount, 1);
+            renderMemoryCalendar();
+}
+
+function renderMemoryCalendar() {
+            if (!byId("memoryCalendar")) return;
+
+            const year = calendarDate.getFullYear();
+            const month = calendarDate.getMonth();
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const memoryDays = new Set([...diaryData.diaries, ...diaryData.moods, ...diaryData.gratitude].map(entry => entry.date));
+            const todayKey = today();
+
+            setText("calendarMonthTitle", calendarDate.toLocaleDateString("en-GB", { month: "long", year: "numeric" }));
+
+            let html = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+                .map(name => `<div class="calendar-weekday">${name}</div>`).join("");
+            html += `<div class="calendar-day empty"></div>`.repeat(firstDay);
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const key = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+                const hasMemory = memoryDays.has(key);
+                const classes = ["calendar-day", hasMemory && "has-memory", key === todayKey && "is-today", key === selectedCalendarDay && "selected"]
+                    .filter(Boolean).join(" ");
+                html += `<button type="button" class="${classes}" onclick="selectCalendarDate('${key}')">${day}${hasMemory ? '<span class="calendar-dot"></span>' : ""}</button>`;
+            }
+
+            setHTML("memoryCalendar", html);
+}
+
+function selectCalendarDate(date) {
+            selectedCalendarDay = date;
+            setText("selectedCalendarDate", formatDate(date));
+            displaySelectedCalendarDate(date);
+            renderMemoryCalendar();
+}
+
+function displaySelectedCalendarDate(date) {
+            const items = [
+                ...diaryData.diaries.map(entry => ({ kind: "Diary", text: entry.title || entry.content, date: entry.date })),
+                ...diaryData.moods.map(entry => ({ kind: "Mood", text: entry.mood, date: entry.date })),
+                ...diaryData.gratitude.map(entry => ({ kind: "Gratitude", text: entry.one || entry.two || entry.three, date: entry.date }))
+            ].filter(item => item.date === date);
+
+            setHTML("selectedCalendarEntries", items.length
+                ? items.map(item => `<div class="entry-card"><h3>${escapeHTML(item.kind)}</h3><p>${escapeHTML(item.text || "Memory")}</p></div>`).join("")
+                : emptyMessage("No memories saved on this date ♡"));
+}
+
+function writeCalendarEntry() {
+            setValue(selectedCalendarDay || today(), "diaryDate");
+            showSection("diary");
+}
+
+/* -------------------------------
+           DASHBOARD
+-------------------------------- */
+
+function renderDashboard() {
+            const month = today().slice(0, 7);
+            const countThisMonth = list => list.filter(entry => (entry.date || "").startsWith(month)).length;
+
+            const diaryThisMonth = countThisMonth(diaryData.diaries);
+            const moodsThisMonth = countThisMonth(diaryData.moods);
+            const gratitudeThisMonth = countThisMonth(diaryData.gratitude);
+
+            const completedHabits = diaryData.habits.reduce((total, entry) => {
+                return total + habitIds.filter(id => entry[id]).length;
+            }, 0);
+
+            const netBalance = diaryData.finances.reduce((total, entry) => {
+                const type = String(entry.type || "").toLowerCase();
+                const amount = Number(entry.amount || 0);
+                if (type.includes("expense")) return total - amount;
+                if (type.includes("income") || type.includes("saving")) return total + amount;
+                return total;
+            }, 0);
+
+            const latestMood = [...diaryData.moods].sort((a, b) => (b.date || "").localeCompare(a.date || ""))[0];
+
+            setText("dashboardMonth", new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" }));
+            setText("statDiaryEntries", diaryData.diaries.length);
+            setText("statLatestMood", latestMood ? latestMood.mood : "—");
+            setText("statSavings", kes(netBalance));
+            setText("statDreams", diaryData.dreams.length);
+            setText("statHabits", completedHabits);
+            setText("statPhotos", diaryData.photos.length);
+            setText("monthlyDiaryCount", diaryThisMonth);
+            setText("monthlyMoodCount", moodsThisMonth);
+            setText("monthlyGratitudeCount", gratitudeThisMonth);
+
+            const percentage = Math.min(100, Math.round((diaryThisMonth + moodsThisMonth + gratitudeThisMonth) / 30 * 100));
+            setText("monthlyProgressText", `${percentage}% of your monthly journey`);
+
+            const bar = byId("monthlyProgressBar");
+            if (bar) bar.style.width = percentage + "%";
+}
+
+/* -------------------------------
+           MOOD ANALYTICS
+-------------------------------- */
+
+function renderMoodAnalytics() {
+            const moods = diaryData.moods;
+            const counts = {};
+            moods.forEach(entry => {
+                counts[entry.mood] = (counts[entry.mood] || 0) + 1;
+            });
+            const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+            const month = today().slice(0, 7);
+
+            setText("analyticsTotalMoods", moods.length);
+            setText("analyticsMonthlyMoods", moods.filter(entry => (entry.date || "").startsWith(month)).length);
+            setText("analyticsTopMood", ranked.length ? ranked[0][0] : "—");
+
+            const week = Array.from({ length: 7 }, (_, index) => {
+                const date = new Date();
+                date.setDate(date.getDate() - (6 - index));
+                const key = dateKey(date);
+                return {
+                    label: date.toLocaleDateString("en-GB", { weekday: "short" }),
+                    count: moods.filter(entry => entry.date === key).length
+                };
+            });
+            const peak = Math.max(1, ...week.map(day => day.count));
+
+            setHTML("moodWeeklyChart", `<div class="weekly-chart">${week.map(day => `
+                <div class="chart-column">
+                    <span class="chart-count">${day.count}</span>
+                    <div class="chart-bar-area"><div class="chart-bar" style="height:${Math.round(day.count / peak * 100)}%"></div></div>
+                    <span class="chart-label">${day.label}</span>
+                </div>`).join("")}</div>`);
+
+            setHTML("analyticsMoodHistory", ranked.length
+                ? ranked.map(([mood, count]) => `<div class="analytics-row"><span>${escapeHTML(mood)}</span><strong>${count}</strong></div>`).join("")
+                : emptyMessage("Your mood analytics will appear here ♡"));
+}
+
+/* -------------------------------
+           PRIVATE VAULT (AES-GCM)
+-------------------------------- */
+
+const vaultSupported = () => !!(window.crypto && window.crypto.subtle);
+
+function toBase64(buffer) {
+            const bytes = new Uint8Array(buffer);
+            let binary = "";
+            for (let i = 0; i < bytes.length; i += 0x8000) {
+                binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+            }
+            return btoa(binary);
+}
+
+const fromBase64 = value => Uint8Array.from(atob(value), character => character.charCodeAt(0));
+
+async function deriveVaultKey(password, salt) {
+            const material = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveKey"]);
+            return crypto.subtle.deriveKey(
+                { name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256" },
+                material,
+                { name: "AES-GCM", length: 256 },
+                false,
+                ["encrypt", "decrypt"]
+            );
+}
+
+function setVaultVisibility(unlocked) {
+            const hasVault = !!store.get(VAULT_KEY);
+            setDisplay("vaultSetup", !unlocked && !hasVault);
+            setDisplay("vaultUnlock", !unlocked && hasVault);
+            setDisplay("vaultWorkspace", unlocked);
+}
+
+async function setupVault() {
+            if (!vaultSupported()) {
+                showMessage(VAULT_NEEDS_SECURE);
+                return;
+            }
+
+            const password = getValue("vaultNewPassword");
+            const confirmPassword = getValue("vaultConfirmPassword");
+
+            if (password.length < 6) {
+                showMessage("Your password must have at least 6 characters.");
+                return;
+            }
+            if (password !== confirmPassword) {
+                showMessage("Your passwords do not match.");
+                return;
+            }
+            if (store.get(VAULT_KEY)) {
+                showMessage("Your vault is already set up. Please unlock it.");
+                return;
+            }
+
+            const salt = crypto.getRandomValues(new Uint8Array(16));
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const key = await deriveVaultKey(password, salt);
+            const check = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoder.encode("My Secret Diary Vault"));
+
+            const vault = { salt: toBase64(salt), iv: toBase64(iv), data: toBase64(check), entries: [] };
+            if (!store.set(VAULT_KEY, JSON.stringify(vault))) {
+                showMessage(NO_ROOM);
+                return;
+            }
+
+            unlockedVaultPassword = password;
+            clearFields("vaultNewPassword", "vaultConfirmPassword");
+            setVaultVisibility(true);
+            await displayVault();
+            showMessage("Your private vault has been created ♡");
+}
+
+async function unlockVault() {
+            if (!vaultSupported()) {
+                showMessage(VAULT_NEEDS_SECURE);
+                return;
+            }
+
+            const password = getValue("vaultLoginPassword");
+            const saved = store.get(VAULT_KEY);
+
+            if (!saved) {
+                showMessage("Please set up your private vault first.");
+                return;
+            }
+
+            try {
+                const vault = JSON.parse(saved);
+                const key = await deriveVaultKey(password, fromBase64(vault.salt));
+                const decrypted = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromBase64(vault.iv) }, key, fromBase64(vault.data));
+                if (decoder.decode(decrypted) !== "My Secret Diary Vault") throw new Error("Wrong password");
+
+                unlockedVaultPassword = password;
+                clearFields("vaultLoginPassword");
+                setText("vaultUnlockMessage", "");
+                setVaultVisibility(true);
+                await displayVault();
+            } catch (error) {
+                setText("vaultUnlockMessage", "That password did not open your vault. Please try again.");
+            }
+}
+
+async function readVaultEntries(vault, password) {
+            if (!vault.entries || !vault.entries.length) return [];
+
+            const key = await deriveVaultKey(password, fromBase64(vault.salt));
+            const item = vault.entries[0];
+            const decrypted = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromBase64(item.iv) }, key, fromBase64(item.data));
+            return JSON.parse(decoder.decode(decrypted));
+}
+
+async function writeVaultEntries(vault, entries, password) {
+            const key = await deriveVaultKey(password, fromBase64(vault.salt));
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoder.encode(JSON.stringify(entries)));
+            const updated = { ...vault, entries: [{ iv: toBase64(iv), data: toBase64(encrypted) }] };
+            if (!store.set(VAULT_KEY, JSON.stringify(updated))) throw new Error("Storage full");
+}
+
+async function saveVault() {
+            if (!unlockedVaultPassword) {
+                showMessage("Please unlock your vault first.");
+                return;
+            }
+
+            const title = getValue("vaultTitle");
+            const content = getValue("vaultContent");
+
+            if (!title && !content) {
+                showMessage("Please write something for your private vault.");
+                return;
+            }
+
+            try {
+                const vault = JSON.parse(store.get(VAULT_KEY));
+                const entries = await readVaultEntries(vault, unlockedVaultPassword);
+                entries.unshift({ id: makeId(), title, content, date: today() });
+                await writeVaultEntries(vault, entries, unlockedVaultPassword);
+
+                clearFields("vaultTitle", "vaultContent");
+                await displayVault();
+                showMessage("Your private entry has been encrypted and saved ♡");
+            } catch (error) {
+                showMessage("Unable to save your private entry. This device may be out of space.");
+            }
+}
+
+async function displayVault() {
+            if (!unlockedVaultPassword) return;
+
+            try {
+                const vault = JSON.parse(store.get(VAULT_KEY));
+                const entries = await readVaultEntries(vault, unlockedVaultPassword);
+
+                renderList("vaultEntries", entries, "Your private memories will appear here ♡", entry => `
+                    <article class="entry-card">
+                        <div class="entry-card-content">
+                            <h3>${escapeHTML(entry.title || "Private entry")}</h3>
+                            ${entry.date ? `<small>${escapeHTML(formatDate(entry.date))}</small>` : ""}
+                            <p>${escapeHTML(entry.content)}</p>
+                        </div>
+                        <button type="button" class="delete-btn" onclick="deleteVaultEntry('${entry.id}', this)">Delete</button>
+                    </article>`);
+            } catch (error) {
+                setHTML("vaultEntries", emptyMessage("Unable to open your vault."));
+            }
+}
+
+async function deleteVaultEntry(id, button) {
+            if (!unlockedVaultPassword || !confirmDelete(`vault:${id}`, button)) return;
+
+            try {
+                const vault = JSON.parse(store.get(VAULT_KEY));
+                const entries = await readVaultEntries(vault, unlockedVaultPassword);
+                await writeVaultEntries(vault, entries.filter(entry => entry.id !== id), unlockedVaultPassword);
+                await displayVault();
+            } catch (error) {
+                showMessage("Unable to delete that entry. Please try again.");
+            }
+}
+
+function lockVault() {
+            unlockedVaultPassword = null;
+            clearFields("vaultTitle", "vaultContent", "vaultLoginPassword");
+            setHTML("vaultEntries", "");
+            setVaultVisibility(false);
+            showMessage("Your private vault is locked ♡");
+}
+
+function exportVaultBackup() {
+            if (!unlockedVaultPassword) {
+                showMessage("Unlock your vault before exporting.");
+                return;
+            }
+
+            const saved = store.get(VAULT_KEY);
+            if (!saved) return;
+
+            const url = URL.createObjectURL(new Blob([saved], { type: "application/json" }));
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "My_Secret_Diary_Vault_Backup.json";
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function importVaultBackup() {
+            const input = byId("vaultBackupFile");
+
+            if (!input || !input.files.length) {
+                showMessage("Please select a backup file first.");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const backup = JSON.parse(reader.result);
+                    if (!backup.salt || !backup.iv || !backup.data) throw new Error("Invalid backup");
+                    if (!confirm("Import this backup? It will replace the current vault.")) return;
+
+                    if (!store.set(VAULT_KEY, JSON.stringify(backup))) throw new Error("Storage full");
+
+                    unlockedVaultPassword = null;
+                    setVaultVisibility(false);
+                    showMessage("Vault backup imported. Please unlock it.");
+                } catch (error) {
+                    showMessage("This backup file could not be imported.");
+                } finally {
+                    input.value = "";
+                }
+            };
+            reader.readAsText(input.files[0]);
+}
+
+/* -------------------------------
+           STARTUP
+-------------------------------- */
+
+function loadAll() {
+            displayDiary();
+            displayMoods();
+            displayGratitude();
+            displayHabits();
+            loadHabits();
+            displayPhotos();
+            displayDreams();
+            displayVisionImages();
+            displayPeople();
+            displayMoney();
+            displayFutureLetters();
+            displayReflections();
+            displayTravel();
+            refreshViews();
+}
+
+function initializeDiary() {
+            setValue(today(), "diaryDate", "moodDate", "gratitudeDate", "habitDate", "photoDate", "moneyDate");
+
+            const habitDate = byId("habitDate");
+            if (habitDate) habitDate.addEventListener("change", loadHabits);
+
+            setVaultVisibility(false);
+            loadAll();
+}
+
+if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initializeDiary);
+} else {
+            initializeDiary();
+}
+
+    </script>
+    <script>
+                /* Startup check: tells you on screen if a companion file is missing. */
+                window.addEventListener("load", function () {
+                    var problems = [];
+                    if (!getComputedStyle(document.documentElement).getPropertyValue("--pink").trim()) {
+                        problems.push("StyleSheet.css did not load");
+                    }
+                    if (typeof window.showSection !== "function") {
+                        problems.push("Script.js did not load or stopped with an error");
+                    }
+                    if (problems.length) {
+                        var notice = document.createElement("div");
+                        notice.setAttribute("role", "alert");
+                        notice.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:14px 16px;background:#2a1f2c;color:#f8dce6;border:1px solid #efb6ca;border-radius:10px;font:14px Georgia,serif;line-height:1.5;";
+                        notice.textContent = problems.join(" and ") + ". Keep Diary.html, Script.js and StyleSheet.css in the same folder with those exact names, open Diary.html directly in your browser, then refresh the page.";
+                        document.body.appendChild(notice);
+                    }
+                });
+    </script>
+</body>
+</html>
